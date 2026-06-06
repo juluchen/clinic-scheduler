@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森美中醫診所 排班系統</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <div>
+          <h1>森美中醫診所</h1>
+          <p>排班管理系統</p>
+        </div>
+      </div>
+      <div class="month-nav">
+        <button id="prevMonth" class="btn-icon">‹</button>
+        <span id="monthLabel">2026年 6月</span>
+        <button id="nextMonth" class="btn-icon">›</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="employees">員工設定</button>
+    <button class="tab" data-tab="availability">可排班設定</button>
+    <button class="tab" data-tab="schedule">排班表</button>
+    <button class="tab" data-tab="stats">統計總覽</button>
+  </nav>
+
+  <main>
+
+    <!-- 員工設定 -->
+    <section id="tab-employees" class="tab-content active">
+      <div class="section-header">
+        <h2>員工管理</h2>
+        <button class="btn-primary" id="openAddEmployee">＋ 新增員工</button>
+      </div>
+      <div class="employee-grid" id="employeeGrid"></div>
+
+      <div class="modal-overlay" id="employeeModal">
+        <div class="modal">
+          <h3 id="modalTitle">新增員工</h3>
+          <div class="form-row">
+            <label>代碼（英文字母）</label>
+            <input type="text" id="empCode" maxlength="2" placeholder="A">
+          </div>
+          <div class="form-row">
+            <label>姓名</label>
+            <input type="text" id="empName" placeholder="欣庭">
+          </div>
+          <div class="form-row">
+            <label>可擔任職位（可複選）</label>
+            <div class="role-checkboxes" id="roleCheckboxes">
+              <label class="role-cb"><input type="checkbox" value="針"> 針（護理站）</label>
+              <label class="role-cb"><input type="checkbox" value="藥"> 藥（藥局）</label>
+              <label class="role-cb"><input type="checkbox" value="櫃"> 櫃（櫃檯）</label>
+              <label class="role-cb"><input type="checkbox" value="機動"> 機動</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>顏色標記</label>
+            <div class="color-picker" id="colorPicker"></div>
+          </div>
+          <input type="hidden" id="editEmpId">
+          <div class="modal-actions">
+            <button class="btn-secondary" id="cancelEmployee">取消</button>
+            <button class="btn-primary" id="saveEmployee">儲存</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 可排班設定 -->
+    <section id="tab-availability" class="tab-content">
+      <div class="section-header">
+        <h2>可排班設定</h2>
+        <div class="avail-controls">
+          <span class="legend"><span class="dot green"></span>可排</span>
+          <span class="legend"><span class="dot red"></span>不可排</span>
+          <span class="legend"><span class="dot gray"></span>未設定</span>
+        </div>
+      </div>
+      <div class="avail-employee-tabs" id="availEmpTabs"></div>
+      <div class="avail-calendar" id="availCalendar"></div>
+    </section>
+
+    <!-- 排班表 -->
+    <section id="tab-schedule" class="tab-content">
+      <div class="section-header">
+        <h2>排班表</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="font-size:13px;color:#666">選週：</label>
+          <select id="weekSelector" class="week-select"></select>
+          <button class="btn-secondary" id="autoSchedule">⚡ 自動排班（本週）</button>
+          <button class="btn-secondary" id="autoScheduleAll">⚡ 自動排班（整月）</button>
+          <button class="btn-outline" onclick="window.print()">🖨 列印</button>
+        </div>
+      </div>
+
+      <div id="scheduleTable"></div>
+
+      <div class="cleaning-section" id="cleaningSection">
+        <h3>本週打掃分配</h3>
+        <div class="cleaning-legend">
+          <div><strong>A 區</strong>外場：大廳掃拖地、大門口垃圾、玻璃擦拭</div>
+          <div><strong>B 區</strong>內場：藥局、一二診、臥針區掃拖地、桌椅擦拭</div>
+          <div><strong>C 區</strong>內場：護理站、廁所掃拖地、拖把清潔、洗手乳/擦手紙/衛生紙補充</div>
+        </div>
+        <div id="cleaningTable"></div>
+      </div>
+    </section>
+
+    <!-- 統計 -->
+    <section id="tab-stats" class="tab-content">
+      <div class="section-header">
+        <h2>本月統計</h2>
+      </div>
+      <div id="statsContent"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
